@@ -1,3 +1,20 @@
+## Verification Results & Local Setup
+
+Adapted from [`debpalash/OpenGTM`](https://github.com/debpalash/OpenGTM), licensed under AGPL-3.0. The original [`LICENSE`](./LICENSE) is kept unchanged.
+
+Local checks, run without paid API keys or live external services:
+
+| Check | Result | Runtime |
+|---|---|---|
+| `docker compose config -q` (base, base + `lite`, base + `agent`; placeholder secrets) | ✅ passed ×3 | <1s each |
+| `go build ./...` (`apps/backend-go`) | ✅ passed | 48.7s |
+| `go vet ./...` | ✅ passed | 12.8s |
+| `go test ./...` (unit tests, no database) | ❌ 136 packages pass, 22 with no tests, 1 failure: `TestParseMatchesPythonCorpus/dsn_folded_diagnostic` in `internal/dsnparse` | 52.6s |
+
+Not run: integration tests (need `TEST_DATABASE_URL`), the web UI, the docs, and the browser-service tests.
+
+To set up locally, see [Build and test in `AGENTS.md`](./AGENTS.md#build-and-test). In short: run `make build`, then `make test`. Docker Compose needs the secrets that `scripts/install.sh` generates.
+
 # OpenGTM
 
 **An open-source, self-hosted alternative to Clay.** Run your go-to-market workflow from prospecting to outreach.
